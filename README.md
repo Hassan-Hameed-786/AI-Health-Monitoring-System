@@ -73,6 +73,6 @@ Add a row to `test_template.csv` (inputs + expected result) to add a new test ca
 ## Author
 
 Hassan Hameed, BE Mechatronics (2023–2027), Air University, Islamabad.
-Supervisor: Engr. Imran Shabkhez Sarwar.
+Supervisor: Dr. Imran Shabkhez Sarwar.
 
 > ⚠️ Educational project, not a medical device. The final diagnosis must always be made by a qualified doctor.
