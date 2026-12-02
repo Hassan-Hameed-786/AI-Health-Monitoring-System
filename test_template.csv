@@ -1,0 +1,9 @@
+test_id,patient_name,temperature_F_or_C,fever_days,symptoms,expected_result
+T1,Ali,103,3,eye_pain;joint_pain;rash,Dengue Fever
+T2,Sara,38.5,7,stomach_pain;appetite_loss;weakness,Typhoid Fever
+T3,Bilal,101,2,eye_pain;stomach_pain,Uncertain - Test Needed
+T4,Usman,98.6,1,,No Fever Detected
+T5,Hina,,,joint_pain;rash;bleeding,Dengue Fever
+T6,Kamran,104,6,eye_pain;stomach_pain;bowel,Uncertain - Test Needed
+T7,Ayesha,102.5,2,,Uncertain - Test Needed
+T8,Ahmed,100.8,5,stomach_pain;bowel,Typhoid Fever
