@@ -43,6 +43,22 @@ python run_tests.py                          # runs every case in test_template.
 
 Add a row to `test_template.csv` (inputs + expected result) to add a new test case. The same cases appear on the app's Tests page.
 
+## Performance of the CSP solver
+
+```bash
+python benchmark_csp.py
+```
+
+`benchmark_csp.py` runs the app's scheduler (backtracking + MRV + forward checking) against forward checking alone and plain backtracking, and checks every answer. "Values tried" counts how many task-time choices the search makes; it is the same on every machine. Times are averages of 500 runs on a laptop and vary by machine.
+
+| Problem | Backtracking + MRV + forward checking (app) | Forward checking only (no MRV) | Plain backtracking |
+|---|---|---|---|
+| Real schedule: 6 tasks, 24,576 possible assignments | 19 values, ~0.2 ms | 19 values, ~0.2 ms | 126 values, ~0.35 ms |
+| Same tasks in reverse order | 84 values, ~0.5 ms | 69 values, ~0.5 ms | 490 values, ~1.2 ms |
+| Impossible: 4 doses 6 h apart in one day (196,608 assignments) | 80 values, ~0.9 ms, no solution | 80 values, ~0.8 ms, no solution | 776 values, ~2.3 ms, no solution |
+
+Every solver finds a valid schedule, and every one correctly reports that the impossible case has no solution. Forward checking cuts the search 6 to 10 times compared with plain backtracking. On a problem this small MRV adds little (in one order it tries slightly more values); it should matter more on larger schedules, such as several patients sharing staff and lab slots.
+
 ## Screenshots
 
 | Create account | Login |
@@ -64,6 +80,7 @@ Add a row to `test_template.csv` (inputs + expected result) to add a new test ca
 | `health_monitoring_ai.py` | The complete program |
 | `test_health_monitoring.py` | Python unit tests |
 | `run_tests.py`, `test_template.csv` | Test data template and its runner |
+| `benchmark_csp.py` | Performance test for the CSP scheduler |
 | `docs/231814_Hassan_Hameed_Project_Report.pdf` / `.docx` | Final project report |
 | `docs/Project_Brief.pdf` | Project problem statement |
 | `screenshots/` | App and code screenshots |
@@ -73,6 +90,6 @@ Add a row to `test_template.csv` (inputs + expected result) to add a new test ca
 ## Author
 
 Hassan Hameed, BE Mechatronics (2023–2027), Air University, Islamabad.
-Supervisor: Dr. Imran Shabkhez Sarwar.
+Supervisor: Engr. Imran Shabkhez Sarwar.
 
 > ⚠️ Educational project, not a medical device. The final diagnosis must always be made by a qualified doctor.
